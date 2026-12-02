@@ -206,12 +206,7 @@ export const AsideHeaderShowcase: React.FC<AsideHeaderShowcaseProps> = ({
                                 </div>
                             }
                             current={openPanel === Panel.ProjectSettings}
-                            itemWrapper={(params, makeItem) =>
-                                makeItem({
-                                    ...params,
-                                    icon: <Icon data={Bug} size={ASIDE_HEADER_ICON_SIZE} />,
-                                })
-                            }
+                            iconNode={<Icon data={Bug} size={ASIDE_HEADER_ICON_SIZE} />}
                             onItemClick={() => {
                                 setOpenPanel(
                                     openPanel === Panel.ProjectSettings

@@ -13,6 +13,8 @@ const b = createBlock('footer-item', styles);
 const bGlobal = block('footer-item');
 
 export interface FooterItemProps extends AsideHeaderItem {
+    /** Custom content for the icon slot, such as an avatar or a status indicator. */
+    iconNode?: React.ReactNode;
     /**
      * When `true`, the item is rendered with the same geometry as regular menu
      * items (40px row, 38px icon background) instead of the reduced footer size.

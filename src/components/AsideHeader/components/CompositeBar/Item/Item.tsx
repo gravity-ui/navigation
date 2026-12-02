@@ -604,10 +604,14 @@ export const Item: React.FC<ItemInnerProps> = (props) => {
         );
     };
 
-    const iconNode =
-        hideIcon || !icon ? null : (
+    let iconNode = props.iconNode;
+    if (hideIcon) {
+        iconNode = null;
+    } else if (iconNode === undefined) {
+        iconNode = icon ? (
             <Icon qa={iconQa} data={icon} size={iconSize} className={b('icon')} />
-        );
+        ) : null;
+    }
     const titleNode = renderItemTitle({
         title,
         rightAdornment,

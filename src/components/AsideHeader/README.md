@@ -270,6 +270,8 @@ The Footer improves user experience by offering easy access to the elements and 
 
 There can be both their own components inside, or also you can use `FooterItem`.
 
+Pass non-interactive content in `iconNode` to display an avatar or a status indicator inside the default button. When provided, `iconNode` replaces `icon`. For example, `<FooterItem id="account" title="Account" iconNode={<img src={avatarUrl} alt="" width={iconSize} height={iconSize} />} />`.
+
 ## Elements
 
 The elements have access to tooltip, popup, drawers, it is enough to select the desired behavior when configuring this section.
