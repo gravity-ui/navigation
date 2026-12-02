@@ -56,7 +56,12 @@ export const SettingsMenu = React.forwardRef<SettingsMenuInstance, SettingsMenuP
         );
 
         return (
-            <div ref={containerRef} className={b({scrolled})} onScroll={handleScroll}>
+            <div
+                ref={containerRef}
+                className={b({scrolled})}
+                onScroll={handleScroll}
+                onFocus={() => setFocusId(undefined)}
+            >
                 {items.map((firstLevelItem) => {
                     if ('groupTitle' in firstLevelItem) {
                         return (
@@ -88,6 +93,12 @@ function renderMenuItem(
     activeItemId: string | undefined,
     focusItemId: string | undefined,
 ) {
+    const activate = () => {
+        if (!item.disabled) {
+            onChange(item.id);
+        }
+    };
+
     return (
         <span
             key={item.title}
@@ -98,9 +109,11 @@ function renderMenuItem(
                 focused: focusItemId === item.id,
                 badge: item.withBadge,
             })}
-            onClick={() => {
-                if (!item.disabled) {
-                    onChange(item.id);
+            onClick={activate}
+            onKeyDown={(event) => {
+                if (!focusItemId && event.key === 'Enter' && event.target === event.currentTarget) {
+                    event.preventDefault();
+                    activate();
                 }
             }}
             data-id={item.id}
