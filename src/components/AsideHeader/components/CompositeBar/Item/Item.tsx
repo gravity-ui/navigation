@@ -604,13 +604,19 @@ export const Item: React.FC<ItemInnerProps> = (props) => {
         );
     };
 
-    let iconNode = props.iconNode;
-    if (hideIcon) {
-        iconNode = null;
-    } else if (iconNode === undefined) {
-        iconNode = icon ? (
-            <Icon qa={iconQa} data={icon} size={iconSize} className={b('icon')} />
-        ) : null;
+    let iconNode: React.ReactNode = null;
+    if (!hideIcon) {
+        if (props.iconNode === undefined) {
+            iconNode = icon && (
+                <Icon qa={iconQa} data={icon} size={iconSize} className={b('icon')} />
+            );
+        } else if (props.iconNode !== null && typeof props.iconNode !== 'boolean') {
+            iconNode = (
+                <span className={b('icon', {custom: true})} data-qa={iconQa}>
+                    {props.iconNode}
+                </span>
+            );
+        }
     }
     const titleNode = renderItemTitle({
         title,
