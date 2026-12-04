@@ -93,15 +93,14 @@ function renderMenuItem(
     activeItemId: string | undefined,
     focusItemId: string | undefined,
 ) {
-    const activate = () => {
-        if (!item.disabled) {
-            onChange(item.id);
-        }
-    };
+    const role = item.menuItemAriaProps?.role;
+    const Row = role === 'none' || role === 'presentation' ? 'span' : 'button';
 
     return (
-        <span
+        <Row
             key={item.title}
+            type={Row === 'button' ? 'button' : undefined}
+            disabled={Row === 'button' ? item.disabled : undefined}
             {...item.menuItemAriaProps}
             className={b('item', {
                 selected: activeItemId === item.id,
@@ -109,18 +108,16 @@ function renderMenuItem(
                 focused: focusItemId === item.id,
                 badge: item.withBadge,
             })}
-            onClick={activate}
-            onKeyDown={(event) => {
-                if (!focusItemId && event.key === 'Enter' && event.target === event.currentTarget) {
-                    event.preventDefault();
-                    activate();
+            onClick={() => {
+                if (!item.disabled) {
+                    onChange(item.id);
                 }
             }}
             data-id={item.id}
         >
             {item.icon ? <Icon size={16} {...item.icon} className={b('item-icon')} /> : undefined}
             <span>{item.title}</span>
-        </span>
+        </Row>
     );
 }
 
