@@ -10,6 +10,7 @@ export type QuickAccessToggleHandler = (
 export interface ItemProps extends AsideHeaderItem {}
 
 export interface ItemInnerProps extends ItemProps {
+    iconNode?: React.ReactNode;
     /** Internal registration of the original DOM row (never a popup or highlighted copy). */
     rowRef?: React.Ref<HTMLElement>;
     className?: string;

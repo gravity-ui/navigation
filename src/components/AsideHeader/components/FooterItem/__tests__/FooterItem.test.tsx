@@ -5,42 +5,47 @@ import React from 'react';
 
 import {Gear} from '@gravity-ui/icons';
 import {ThemeProvider} from '@gravity-ui/uikit';
-import {fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 
 import {AsideHeaderContextProvider} from '../../../AsideHeaderContext';
 import {FooterItem} from '../FooterItem';
 
 jest.mock('../../../i18n');
 
-const renderWrappedItem = (props?: Partial<React.ComponentProps<typeof FooterItem>>) =>
+const renderItem = (props?: Partial<React.ComponentProps<typeof FooterItem>>) =>
     render(
         <ThemeProvider theme="light">
             <AsideHeaderContextProvider value={{compact: true, size: 44, menuDensity: 'compact'}}>
-                <FooterItem
-                    compact
-                    id="settings"
-                    title="Settings"
-                    icon={Gear}
-                    itemWrapper={(params, makeItem) => makeItem(params)}
-                    {...props}
-                />
+                <FooterItem compact id="settings" title="Settings" icon={Gear} {...props} />
             </AsideHeaderContextProvider>
         </ThemeProvider>,
     );
 
+const renderWrappedItem = (props?: Partial<React.ComponentProps<typeof FooterItem>>) =>
+    renderItem({itemWrapper: (params, makeItem) => makeItem(params), ...props});
+
 describe('FooterItem', () => {
     it('renders standalone in compact mode with only the public AsideHeader context', () => {
-        render(
-            <ThemeProvider theme="light">
-                <AsideHeaderContextProvider
-                    value={{compact: true, size: 44, menuDensity: 'compact'}}
-                >
-                    <FooterItem compact id="settings" title="Settings" icon={Gear} />
-                </AsideHeaderContextProvider>
-            </ThemeProvider>,
-        );
+        renderItem();
 
         expect(screen.getByRole('button', {name: 'Settings'})).toBeTruthy();
+    });
+
+    it('renders custom icon content inside a native footer button', () => {
+        renderItem({
+            icon: () => (
+                <svg>
+                    <title>Default icon</title>
+                </svg>
+            ),
+            iconNode: <span>JD</span>,
+        });
+
+        const button = screen.getByRole('button', {name: 'Settings'});
+        expect(button).toBeInstanceOf(HTMLButtonElement);
+        expect(button.tabIndex).toBe(0);
+        expect(within(button).getByText('JD')).toBeTruthy();
+        expect(within(button).queryByTitle('Default icon')).toBeNull();
     });
 
     it('does not make the itemWrapper item focusable by default', () => {
