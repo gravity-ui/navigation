@@ -56,7 +56,12 @@ export const SettingsMenu = React.forwardRef<SettingsMenuInstance, SettingsMenuP
         );
 
         return (
-            <div ref={containerRef} className={b({scrolled})} onScroll={handleScroll}>
+            <div
+                ref={containerRef}
+                className={b({scrolled})}
+                onScroll={handleScroll}
+                onFocus={() => setFocusId(undefined)}
+            >
                 {items.map((firstLevelItem) => {
                     if ('groupTitle' in firstLevelItem) {
                         return (
@@ -88,9 +93,14 @@ function renderMenuItem(
     activeItemId: string | undefined,
     focusItemId: string | undefined,
 ) {
+    const role = item.menuItemAriaProps?.role;
+    const Row = role === 'none' || role === 'presentation' ? 'span' : 'button';
+
     return (
-        <span
+        <Row
             key={item.title}
+            type={Row === 'button' ? 'button' : undefined}
+            disabled={Row === 'button' ? item.disabled : undefined}
             {...item.menuItemAriaProps}
             className={b('item', {
                 selected: activeItemId === item.id,
@@ -107,7 +117,7 @@ function renderMenuItem(
         >
             {item.icon ? <Icon size={16} {...item.icon} className={b('item-icon')} /> : undefined}
             <span>{item.title}</span>
-        </span>
+        </Row>
     );
 }
 
