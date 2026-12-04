@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.0](https://github.com/gravity-ui/navigation/compare/v8.0.4...v8.1.0) (2026-12-04)
+
+
+### Features
+
+* **FooterItem:** support custom icon content ([#720](https://github.com/gravity-ui/navigation/issues/720)) ([46b548c](https://github.com/gravity-ui/navigation/commit/46b548cdca0ec4c2b55152829049513615eeaed3))
+
 ## [8.0.4](https://github.com/gravity-ui/navigation/compare/v8.0.3...v8.0.4) (2026-11-26)
 
 
