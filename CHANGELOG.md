@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.1](https://github.com/gravity-ui/navigation/compare/v8.1.0...v8.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Settings:** activate the focused menu tab on Enter ([#716](https://github.com/gravity-ui/navigation/issues/716)) ([6854759](https://github.com/gravity-ui/navigation/commit/68547594800c0056869ea7f56a894feeffe08250))
+
 ## [8.1.0](https://github.com/gravity-ui/navigation/compare/v8.0.4...v8.1.0) (2026-12-04)
 
 
