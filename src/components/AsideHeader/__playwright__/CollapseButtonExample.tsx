@@ -13,6 +13,7 @@ export function CollapseButtonExample({
     menuDensity = 'default',
     direction = 'ltr',
     footer = 'regular',
+    headerDecoration = false,
     accountTitle = 'Account with a longer display name',
     contentsWrapper = false,
     topAlert = false,
@@ -25,6 +26,7 @@ export function CollapseButtonExample({
     menuDensity?: AsideHeaderMenuDensity;
     direction?: 'ltr' | 'rtl';
     footer?: 'regular' | 'action' | 'empty' | 'custom';
+    headerDecoration?: boolean;
     accountTitle?: string;
     contentsWrapper?: boolean;
     topAlert?: boolean;
@@ -55,6 +57,7 @@ export function CollapseButtonExample({
     const movingFooterHeight = compact ? 20 : 70;
     const aside = (
         <PageLayoutAside
+            headerDecoration={headerDecoration}
             logo={{text: 'Navigation', icon: Gear}}
             menuItems={[{id: 'home', title: 'Home', icon: Gear, pinned: true}]}
             onMenuItemsChanged={() => undefined}
@@ -117,7 +120,7 @@ export function CollapseButtonExample({
                             Below
                         </div>
                     ) : null}
-                    <Popup open={popup} anchorRef={asideRef} placement="right-end">
+                    <Popup open={popup} anchorElement={asideRef.current} placement="right-end">
                         <div style={{width: 180, height: 90}}>Consumer popup</div>
                     </Popup>
                 </React.Fragment>
@@ -176,7 +179,7 @@ export function CollapseButtonExample({
                         <button onClick={() => setModal((value) => !value)}>Toggle modal</button>
                         <output aria-label="Compact changes">{changes}</output>
                         <output aria-label="Footer actions">{actions}</output>
-                        <Modal open={modal} onClose={() => setModal(false)}>
+                        <Modal open={modal} onOpenChange={setModal}>
                             <div>Modal content</div>
                         </Modal>
                     </div>

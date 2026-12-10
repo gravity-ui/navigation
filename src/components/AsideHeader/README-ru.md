@@ -245,7 +245,7 @@ scroll-контейнере: если колонка не помещается �
   onChangeCompact={setCompact}
   aboveMenuContent={
     compact ? null : (
-      <Box spacing={{p: 2}}>
+      <Box padding="spacing-2">
         <Select
           placeholder="Выберите тенант"
           options={tenantOptions}
@@ -264,6 +264,8 @@ scroll-контейнере: если колонка не помещается �
 Нижний блок (футер) повышает удобство пользователей, обеспечивая легкий доступ к элементам и вспомогательным ресурсам. Он позволяет связаться со службой поддержки и включает дополнительную информацию, чтобы пользователю было проще ориентироваться.
 
 В футере можно использовать как собственные компоненты, так и `FooterItem`.
+
+Передайте в `iconNode` неинтерактивное содержимое, например аватар или индикатор статуса. Оно заменит `icon` внутри штатной кнопки. Например, `<FooterItem id="account" title="Аккаунт" iconNode={<img src={avatarUrl} alt="" width={18} height={18} />} />`.
 
 ### Элементы
 
@@ -287,16 +289,16 @@ const menuItems: AsideHeaderItem[] = [
     icon: 'settings',
     itemWrapper: (params, makeItem, opts) => {
       const [popupOpen, setPopupOpen] = React.useState(false);
-      const anchorRef = React.useRef<HTMLElement>(null);
+      const [anchorElement, setAnchorElement] = React.useState<HTMLElement | null>(null);
 
       return (
         <>
-          <div ref={anchorRef} onClick={() => setPopupOpen(!popupOpen)}>
+          <div ref={setAnchorElement} onClick={() => setPopupOpen(!popupOpen)}>
             {makeItem(params)}
           </div>
           <Popup
             open={popupOpen}
-            anchorRef={anchorRef}
+            anchorElement={anchorElement}
             onOpenChange={setPopupOpen}
             placement="right-start"
           >

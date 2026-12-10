@@ -1,5 +1,56 @@
 # Changelog
 
+## [8.1.0](https://github.com/gravity-ui/navigation/compare/v8.0.4...v8.1.0) (2026-12-04)
+
+
+### Features
+
+* **FooterItem:** support custom icon content ([#720](https://github.com/gravity-ui/navigation/issues/720)) ([46b548c](https://github.com/gravity-ui/navigation/commit/46b548cdca0ec4c2b55152829049513615eeaed3))
+
+## [8.0.4](https://github.com/gravity-ui/navigation/compare/v8.0.3...v8.0.4) (2026-11-26)
+
+
+### Bug Fixes
+
+* **AsideHeader:** open the More popup on activation without hover ([#714](https://github.com/gravity-ui/navigation/issues/714)) ([6da5a20](https://github.com/gravity-ui/navigation/commit/6da5a20fc9a6847a14e126ce2f0627458e24ac4d))
+
+## [8.0.3](https://github.com/gravity-ui/navigation/compare/v8.0.2...v8.0.3) (2026-11-20)
+
+
+### Bug Fixes
+
+* **HotkeysPanel:** keep hint margin regardless of stylesheet order ([#711](https://github.com/gravity-ui/navigation/issues/711)) ([628b8f0](https://github.com/gravity-ui/navigation/commit/628b8f06cc9d98fcac07fe3292aaa7f3c9e80850))
+
+## [8.0.2](https://github.com/gravity-ui/navigation/compare/v8.0.1...v8.0.2) (2026-11-16)
+
+
+### Bug Fixes
+
+* **AsideHeader:** prevent sidebar background from covering the content gap ([#708](https://github.com/gravity-ui/navigation/issues/708)) ([211dee1](https://github.com/gravity-ui/navigation/commit/211dee16a5c2a5fed9a3e15ba0b121242511cbc9))
+
+## [8.0.1](https://github.com/gravity-ui/navigation/compare/v8.0.0...v8.0.1) (2026-11-12)
+
+
+### Bug Fixes
+
+* **AsideHeader:** attach compact popup ARIA to interactive rows ([#706](https://github.com/gravity-ui/navigation/issues/706)) ([b79b589](https://github.com/gravity-ui/navigation/commit/b79b5898789a208563a90d301b6fa0cc824a8567))
+
+## [8.0.0](https://github.com/gravity-ui/navigation/compare/v7.1.3...v8.0.0) (2026-11-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires @gravity-ui/uikit ^8.0.0 and react/react-dom ^18.0.0 || ^19.0.0. See MIGRATION_GUIDE_v8.md.
+
+### Features
+
+* migrate to @gravity-ui/uikit v8 ([#705](https://github.com/gravity-ui/navigation/issues/705)) ([4899118](https://github.com/gravity-ui/navigation/commit/48991184e03a122cb2fe86ed853e54bd7774146f))
+
+
+### Bug Fixes
+
+* **AsideHeader:** avoid nested controls in all pages editing ([#702](https://github.com/gravity-ui/navigation/issues/702)) ([c8b82be](https://github.com/gravity-ui/navigation/commit/c8b82bebf22cd18a35ea5b621f737ecb068ede98))
+
 ## [7.1.3](https://github.com/gravity-ui/navigation/compare/v7.1.2...v7.1.3) (2026-10-29)
 
 

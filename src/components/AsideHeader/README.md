@@ -40,6 +40,12 @@ quick-access highlight settings and the theme's selection transparency are prese
 change during this movement restores native highlighting while the layout continues animating.
 Ambiguous selections retain existing native highlighting; reduced motion switches immediately.
 
+Compact leaf-item popups use the menu item's button or link as their trigger. Popup ARIA
+attributes are attached to that interactive row; the nested icon remains decorative.
+Activating the row closes its label popup, including when the item is already current,
+and keyboard activation preserves focus on the row.
+When the label popup is unavailable, the row retains its native keyboard behavior.
+
 ### Disabling compact transitions
 
 Set `compactTransition={false}` on `AsideHeader` or `PageLayout` (default: `true`).
@@ -244,7 +250,7 @@ That block stays fixed above the scrollable column: quick access and the menu ro
   onChangeCompact={setCompact}
   aboveMenuContent={
     compact ? null : (
-      <Box spacing={{p: 2}}>
+      <Box padding="spacing-2">
         <Select
           placeholder="Select tenant"
           options={tenantOptions}
@@ -263,6 +269,8 @@ That block stays fixed above the scrollable column: quick access and the menu ro
 The Footer improves user experience by offering easy access to the elements and supplementary resources. It gives opportunity to connect with support add custom information to be sure that user will not get lost.
 
 There can be both their own components inside, or also you can use `FooterItem`.
+
+Pass non-interactive content in `iconNode` to display an avatar or a status indicator inside the default button. When provided, `iconNode` replaces `icon`. For example, `<FooterItem id="account" title="Account" iconNode={<img src={avatarUrl} alt="" width={18} height={18} />} />`.
 
 ## Elements
 
@@ -286,16 +294,16 @@ const menuItems: AsideHeaderItem[] = [
     icon: 'settings',
     itemWrapper: (params, makeItem, opts) => {
       const [popupOpen, setPopupOpen] = React.useState(false);
-      const anchorRef = React.useRef<HTMLElement>(null);
+      const [anchorElement, setAnchorElement] = React.useState<HTMLElement | null>(null);
 
       return (
         <>
-          <div ref={anchorRef} onClick={() => setPopupOpen(!popupOpen)}>
+          <div ref={setAnchorElement} onClick={() => setPopupOpen(!popupOpen)}>
             {makeItem(params)}
           </div>
           <Popup
             open={popupOpen}
-            anchorRef={anchorRef}
+            anchorElement={anchorElement}
             onOpenChange={setPopupOpen}
             placement="right-start"
           >

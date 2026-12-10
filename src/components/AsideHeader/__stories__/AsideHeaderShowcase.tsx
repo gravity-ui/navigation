@@ -83,7 +83,7 @@ export const AsideHeaderShowcase: React.FC<AsideHeaderShowcaseProps> = ({
 
     return (
         <div className={b()}>
-            <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)}>
+            <Modal open={isModalOpen} onOpenChange={setIsModalOpen}>
                 <div className={b('content')}>
                     <pre>{placeholderText}</pre>
                 </div>
@@ -206,12 +206,7 @@ export const AsideHeaderShowcase: React.FC<AsideHeaderShowcaseProps> = ({
                                 </div>
                             }
                             current={openPanel === Panel.ProjectSettings}
-                            itemWrapper={(params, makeItem) =>
-                                makeItem({
-                                    ...params,
-                                    icon: <Icon data={Bug} size={ASIDE_HEADER_ICON_SIZE} />,
-                                })
-                            }
+                            iconNode={<Icon data={Bug} size={ASIDE_HEADER_ICON_SIZE} />}
                             onItemClick={() => {
                                 setOpenPanel(
                                     openPanel === Panel.ProjectSettings

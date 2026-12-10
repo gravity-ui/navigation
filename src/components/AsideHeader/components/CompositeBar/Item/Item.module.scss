@@ -147,6 +147,10 @@ $floating-surface-box-shadow-label:
     &__icon {
         color: var(--gn-aside-header-item-icon-color, var(--_--item-icon-color));
 
+        &_custom {
+            display: inline-flex;
+        }
+
         #{$class}_current & {
             color: var(
                 --gn-aside-header-item-current-icon-color,
@@ -163,6 +167,7 @@ $floating-surface-box-shadow-label:
             );
         }
 
+        #{$class}_current:global(.#{variables.$ns}footer-item) &,
         :global(.#{variables.$ns}footer-item) #{$class}_current &,
         :global(.#{variables.$ns}composite-bar-highlighted-item) #{$class}_current &,
         :global(.#{variables.$ns}composite-bar_subheader) #{$class}_current & {
@@ -539,9 +544,9 @@ $floating-surface-box-shadow-label:
         background: none;
         padding-block-end: 1px;
 
-        &:global(.g-list__item_active),
-        &:global(.g-list__item_selected),
-        &:global(.g-list__item_active.g-list__item_selected) {
+        &:global(.g-list-legacy__item_active),
+        &:global(.g-list-legacy__item_selected),
+        &:global(.g-list-legacy__item_active.g-list-legacy__item_selected) {
             background: none;
         }
     }
