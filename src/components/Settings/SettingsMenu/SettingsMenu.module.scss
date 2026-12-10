@@ -30,13 +30,22 @@ $block: '.#{variables.$ns}settings-menu';
 
     &__item {
         $item: &;
+
+        @include mixins.button-reset();
+        box-sizing: border-box;
+        width: 100%;
+        text-align: start;
         display: flex;
         align-items: center;
         height: #{variables.$item-height};
         padding: 0 20px;
-        cursor: pointer;
 
         color: var(--g-color-text-primary);
+
+        &:focus-visible {
+            @include mixins.focus-outline();
+            outline-offset: -2px;
+        }
 
         &-icon {
             color: var(--g-color-text-misc);

@@ -143,9 +143,9 @@ function SettingsContentInnerDesktop({
         <React.Fragment>
             <div
                 className={b('menu')}
-                onClick={() => {
-                    if (searchInputRef.current) {
-                        searchInputRef.current.focus();
+                onClick={(event) => {
+                    if (event.detail > 0) {
+                        searchInputRef.current?.focus();
                     }
                 }}
                 onKeyDown={(event) => {
