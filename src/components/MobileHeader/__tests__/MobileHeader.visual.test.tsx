@@ -1,4 +1,4 @@
-/* Playwright queries are scoped to the page. */
+/* Playwright queries are page-scoped, not Testing Library render queries. */
 /* eslint-disable testing-library/prefer-screen-queries */
 import React from 'react';
 
