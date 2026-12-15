@@ -75,8 +75,13 @@ Available panelName
 
 ## MobileHeader vars
 
-| Name                               | Description                                    | Default |
-| :--------------------------------- | :--------------------------------------------- | :-----: |
-| z-indexes                          |                                                |         |
-| `--gn-mobile-header-z-index`       | Mobile header z-index                          |  `100`  |
-| `--gn-mobile-header-panel-z-index` | Mobile header panel (Drawer component) z-index |  `98`   |
+| Name                                        | Description                                    |            Default             |
+| :------------------------------------------ | :--------------------------------------------- | :----------------------------: |
+| z-indexes                                   |                                                |                                |
+| `--gn-mobile-header-z-index`                | Mobile header z-index                          |             `100`              |
+| `--gn-mobile-header-panel-z-index`          | Mobile header panel (Drawer component) z-index |              `98`              |
+| Icon colors                                 |                                                |                                |
+| `--gn-aside-header-item-icon-color`         | Burger menu item icon color                    | `--g-color-text-complementary` |
+| `--gn-aside-header-general-item-icon-color` | Burger menu footer icon color                  |    `--g-color-text-primary`    |
+
+Set the icon color variables on `.g-root` so that panels rendered through a portal inherit them.

@@ -10,4 +10,25 @@ test.describe('MobileHeader', () => {
 
         await expectScreenshot();
     });
+
+    test('open menu with custom icon colors', async ({page, mount, expectScreenshot}) => {
+        const size = {width: 390, height: 844};
+
+        await page.setViewportSize(size);
+        await mount(
+            <>
+                <style>{`.g-root {
+                    --gn-aside-header-item-icon-color: var(--g-color-text-info);
+                    --gn-aside-header-general-item-icon-color: var(--g-color-text-danger);
+                }`}</style>
+                <MobileHeaderStories.Showcase />
+            </>,
+            undefined,
+            size,
+        );
+
+        await page.locator('button[aria-label="Open menu"]').click();
+        await page.locator('[class*="mobile-header__burger-menu"]').waitFor({state: 'visible'});
+        await expectScreenshot();
+    });
 });
