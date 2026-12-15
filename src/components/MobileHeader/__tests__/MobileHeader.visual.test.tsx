@@ -1,3 +1,5 @@
+/* Playwright queries are scoped to the page. */
+/* eslint-disable testing-library/prefer-screen-queries */
 import React from 'react';
 
 import {test} from '~playwright/core';
@@ -27,8 +29,8 @@ test.describe('MobileHeader', () => {
             size,
         );
 
-        await page.locator('button[aria-label="Open menu"]').click();
-        await page.locator('[class*="mobile-header__burger-menu"]').waitFor({state: 'visible'});
+        await page.getByRole('button', {name: 'Open menu'}).click();
+        await page.getByRole('dialog').waitFor({state: 'visible'});
         await expectScreenshot();
     });
 });
