@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.2](https://github.com/gravity-ui/navigation/compare/v8.1.1...v8.1.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **MobileHeader:** respect aside header icon color variables ([#723](https://github.com/gravity-ui/navigation/issues/723)) ([ec12844](https://github.com/gravity-ui/navigation/commit/ec12844a4e5613bc71e5727746cff2a8d4c90e19))
+
 ## [8.1.1](https://github.com/gravity-ui/navigation/compare/v8.1.0...v8.1.1) (2026-12-10)
 
 
