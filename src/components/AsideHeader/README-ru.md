@@ -565,7 +565,7 @@ const [collapsedGroups, setCollapsedGroups] = React.useState<Record<string, bool
 | `--gn-aside-header-padding-top`                           | Отступ сверху для элемента навигации. Используется при скрытии элементов логотипа и подзаголовка. |                                |
 | Элемент                                                   |                                                                                                   |                                |
 | `--gn-aside-header-general-item-icon-color`               | Цвет иконок для элементов подзаголовка и футера.                                                  |    `--g-color-text-primary`    |
-| `--gn-aside-header-item-icon-color`                       | Цвет иконок для элементов `CompositeBar`.                                                         |     `--g-color-text-misc`      |
+| `--gn-aside-header-item-icon-color`                       | Цвет иконок для элементов `CompositeBar`.                                                         | `--g-color-text-complementary` |
 | `--gn-aside-header-item-text-color`                       | Цвет текста элементов.                                                                            |    `--g-color-text-primary`    |
 | `--gn-aside-header-item-background-color-hover`           | Цвет текста при ховере.                                                                           | `--g-color-base-simple-hover`  |
 | Выбранный элемент                                         |                                                                                                   |                                |
