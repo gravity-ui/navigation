@@ -27,7 +27,7 @@ $block: '.#{variables.$ns}burger-composite-bar';
     }
 
     & &__item-icon {
-        color: var(--g-color-text-misc);
+        color: var(--gn-aside-header-item-icon-color, var(--g-color-text-complementary));
     }
 
     &__item-title {
