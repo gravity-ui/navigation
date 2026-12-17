@@ -32,6 +32,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Validate inputs
         run: |
@@ -63,8 +66,10 @@ jobs:
           token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
+      - name: Install npm with trusted dist-tag support
+        run: npm install --global npm@11.21.0
       - name: Validate package major
         run: |
           package_version=$(node -p "require('./package.json').version")
@@ -142,14 +147,10 @@ jobs:
           npm version ${{ env.PUBLISH_VERSION }} --git-tag-version=false
       - name: Publish version
         run: npm publish --tag stable-v${{ env.PUBLISH_VERSION_MAJOR }} --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
         shell: bash
       - name: Set latest dist-tag
         if: ${{ inputs.set_latest }}
         run: npm dist-tag add @gravity-ui/navigation@${{ env.PUBLISH_VERSION }} latest
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
         shell: bash
       - name: Commit version and create tag
         run: |
