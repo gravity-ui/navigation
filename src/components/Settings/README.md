@@ -8,6 +8,7 @@ The Settings component provides the layout for a settings panel with the followi
 
 - single-level and two-level grouping of items
 - filtering of the panel's content by headers of items
+- links to other destinations alongside settings pages
 - displaying of loading status and content
 
 <!--GITHUB_BLOCK-->
@@ -35,6 +36,7 @@ _Note:_ `Settings` with `view=mobile` groups `Settings.Group` are ignored.
   <Settings.Group groupTitle="General">
     <Settings.Page title="Appearance">...</Settings.Page>
     <Settings.Page title="Notifications">...</Settings.Page>
+    <Settings.Link title="Documentation" href="/docs" target="_blank" />
   </Settings.Group>
 </Settings>
 ```
@@ -91,6 +93,33 @@ Collection of related settings sections, e.g. "Appearance" in General group.
 | id    | Unique id of page in a group | `string`                                                                                    |         |
 | title | Title of page                | `string`                                                                                    |         |
 | icon  | Properties of icon of page   | [`IconProps`](https://github.com/gravity-ui/uikit/tree/main/src/components/Icon#properties) |         |
+
+## Settings.Link
+
+Place a link alongside `Settings.Page`, either at the top level or inside a group.
+It renders a native anchor. Opening it leaves the current page selected and does not call
+`onPageChange`. Set `target="_blank"` to show the new-tab icon.
+
+On desktop, use Tab to focus the link or the arrow keys to highlight it from search.
+Enter follows the link in both cases. Search matches links by title and includes them in
+**All results**. Clearing the search restores the last selected page when the menu
+contains links. On mobile, links appear below the page tabs. During a search they
+appear inside the **All results** panel.
+
+### Properties
+
+| Name       | Description                                                                          | Type                                         | Default            |
+| :--------- | :----------------------------------------------------------------------------------- | :------------------------------------------- | :----------------- |
+| id         | Unique identifier within the group                                                   | `string`                                     | `title`            |
+| title      | Visible and searchable link text                                                     | `string`                                     |                    |
+| href       | Link destination                                                                     | `string`                                     |                    |
+| icon       | Leading icon                                                                         | `IconProps`                                  |                    |
+| target     | Browsing context for the destination                                                 | `string`                                     |                    |
+| rel        | Relationship passed to the anchor                                                    | `string`                                     | UIKit Link default |
+| onClick    | Native link click handler. Call `event.preventDefault()` to handle routing yourself. | `React.MouseEventHandler<HTMLAnchorElement>` |                    |
+| anchorRef  | Ref to the menu anchor, independent of links in search results                       | `React.Ref<HTMLAnchorElement>`               |                    |
+| aria-label | Accessible name for the link                                                         | `string`                                     |                    |
+| className  | Additional class for the anchor                                                      | `string`                                     |                    |
 
 ## Settings.Section
 

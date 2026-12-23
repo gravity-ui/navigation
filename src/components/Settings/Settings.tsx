@@ -13,10 +13,11 @@ import {
 } from './Selection/context';
 import {SettingsContext} from './SettingsContext/SettingsContext';
 import {useSettingsContext} from './SettingsContext/useSettingsContext';
+import {SettingsLink} from './SettingsLink';
 import {SettingsMenu, SettingsMenuInstance} from './SettingsMenu/SettingsMenu';
 import {SettingsMenuMobile} from './SettingsMenuMobile/SettingsMenuMobile';
 import {SettingsPageComponent} from './SettingsPage/SettingsPageComponent';
-import {useAllResultsPage} from './SettingsSearch/AllResultsPage';
+import {allSearchResultsId} from './SettingsSearch/AllResultsPage';
 import {SettingsSearch} from './SettingsSearch/SettingsSearch';
 import {b} from './b';
 import {SettingsMenu as SettingsMenuType, getSettingsFromChildren} from './collect-settings';
@@ -112,6 +113,7 @@ function SettingsContentInnerMobile({
 
 function SettingsContentInnerDesktop({
     title,
+    onClose,
     selection,
     menu,
     activePage,
@@ -121,7 +123,7 @@ function SettingsContentInnerDesktop({
     setSearch,
     onPageChange,
     children,
-}: SettingsContentInnerProps) {
+}: SettingsContentInnerProps & Pick<SettingsContentProps, 'onClose'>) {
     const menuRef = React.useRef<SettingsMenuInstance>(null);
     const searchInputRef = React.useRef<HTMLInputElement>(null);
 
@@ -156,7 +158,7 @@ function SettingsContentInnerDesktop({
                     }
                 }}
             >
-                <Title>{title}</Title>
+                <Title onClose={onClose}>{title}</Title>
                 <SettingsSearch
                     inputRef={searchInputRef}
                     className={b('search')}
@@ -193,7 +195,7 @@ function SettingsContent({
     enableMobileSettingsTabsScroll,
 }: SettingsContentProps) {
     const [search, setSearch] = React.useState(initialSearch ?? '');
-    const {menu, pages} = getSettingsFromChildren(children, search);
+    const {menu, pages, hasLinks} = getSettingsFromChildren(children, search);
 
     const selected = useSettingsSelectionProviderValue(pages, selection);
 
@@ -205,41 +207,47 @@ function SettingsContent({
             (initialPage && pageKeys.includes(initialPage) ? initialPage : undefined),
     );
     const isMobile = view === 'mobile';
+    const [searchPage, setSearchPage] = React.useState<string>();
+    const hasResults = Boolean(pages[allSearchResultsId]);
+    // A link may be the only match. Keep the underlying page without changing page-only menus.
+    const searchingWithLinks = hasLinks && Boolean(search);
 
-    let activePage = selectedPage;
-
+    let activePage = searchingWithLinks ? searchPage : selectedPage;
     if (!activePage || !pages[activePage] || pages[activePage].hidden) {
-        activePage = Object.values(pages).find(({hidden}) => !hidden)?.id;
+        activePage = searchingWithLinks
+            ? pages[allSearchResultsId]?.id
+            : Object.values(pages).find(({hidden}) => !hidden)?.id;
     }
-
-    const {isAllSearchPage, hasAllSearchResultsPage, allSearchResultsId} = useAllResultsPage({
-        pages,
-    });
 
     const handlePageChange = React.useCallback(
         (newPage: string | undefined) => {
-            setCurrentPage((prevPage) => {
-                if (prevPage !== newPage && !isAllSearchPage(newPage)) {
+            if (searchingWithLinks) {
+                setSearchPage(newPage);
+                if (newPage === allSearchResultsId) return;
+            }
+            if (newPage !== selectedPage) {
+                setCurrentPage(newPage);
+                if (newPage !== allSearchResultsId) {
                     onPageChange?.(newPage);
                 }
-                return newPage;
-            });
+            }
         },
-        [isAllSearchPage, onPageChange],
+        [searchingWithLinks, selectedPage, onPageChange],
     );
 
     React.useEffect(() => {
-        if (hasAllSearchResultsPage) {
-            handlePageChange(allSearchResultsId);
+        if (hasResults && !searchingWithLinks) {
+            setCurrentPage(allSearchResultsId);
+        } else {
+            setSearchPage(undefined);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [hasAllSearchResultsPage]);
+    }, [hasResults, searchingWithLinks]);
 
     React.useEffect(() => {
-        if (activePage !== selectedPage) {
+        if (!searchingWithLinks && activePage !== selectedPage) {
             handlePageChange(activePage);
         }
-    });
+    }, [searchingWithLinks, activePage, selectedPage, handlePageChange]);
 
     React.useEffect(() => {
         if (!selectionInitialPage) return;
@@ -318,7 +326,10 @@ function SettingsContent({
                         {tabContent}
                     </SettingsContentInnerMobile>
                 ) : (
-                    <SettingsContentInnerDesktop {...contentInnerProps}>
+                    <SettingsContentInnerDesktop
+                        {...contentInnerProps}
+                        onClose={hasLinks && !activePage ? onClose : undefined}
+                    >
                         {tabContent}
                     </SettingsContentInnerDesktop>
                 )}
@@ -334,6 +345,8 @@ Settings.Group = function SettingsGroup({children}: SettingsGroupProps) {
 Settings.Page = function SettingsPage({children}: SettingsPageProps) {
     return <React.Fragment>{children}</React.Fragment>;
 };
+
+Settings.Link = SettingsLink;
 
 Settings.Section = function SettingsSection({children}: SettingsSectionProps) {
     return <React.Fragment>{children}</React.Fragment>;
