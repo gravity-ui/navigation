@@ -41,6 +41,7 @@ type CompositeBarProps = {
     ) => void;
     menuMoreTitle?: string;
     onMoreClick?: () => void;
+    onMoreHover?: () => void;
     compact: boolean;
     compositeId?: string;
     menuItemClassName?: string;
@@ -72,6 +73,7 @@ type CompositeBarViewProps = {
     rows: CompositeBarRow[];
     onItemClick?: CompositeBarProps['onItemClick'];
     onMoreClick?: () => void;
+    onMoreHover?: () => void;
     collapseItems?: AsideHeaderItem[];
     /** Nested group list + tree connectors (expanded menu + scroll overflow only). */
     inlineGroupChildren: boolean;
@@ -88,6 +90,7 @@ const CompositeBarView: FC<CompositeBarViewProps> = ({
     rows,
     onItemClick,
     onMoreClick,
+    onMoreHover,
     collapseItems,
     compact,
     compositeId,
@@ -189,9 +192,11 @@ const CompositeBarView: FC<CompositeBarViewProps> = ({
                     const item = row.item;
                     let menuPopupItems: AsideHeaderItem[] | undefined;
                     let menuPopupTitle: string | undefined;
+                    let onPopupOpenByHover: (() => void) | undefined;
 
                     if (item.id === COLLAPSE_ITEM_ID) {
                         menuPopupItems = collapseItems;
+                        onPopupOpenByHover = onMoreHover;
                     } else {
                         menuPopupItems = item.compositeBarMenuPopupItems;
                         menuPopupTitle = item.compositeBarMenuPopupTitle;
@@ -216,6 +221,7 @@ const CompositeBarView: FC<CompositeBarViewProps> = ({
                                 menuPopupNestedHideIcon={hideNestedIcons}
                                 onMouseLeave={onMouseLeave}
                                 onPopupItemClick={onPopupItemClick}
+                                onPopupOpenByHover={onPopupOpenByHover}
                                 onItemClick={onItemClickByIndex(item.onItemClick)}
                                 suppressCurrentItemIds={suppressCurrentItemIds}
                                 enableQuickAccessPin={enableQuickAccessPin}
@@ -382,6 +388,7 @@ export const CompositeBar: FC<CompositeBarProps> = ({
     menuMoreTitle,
     onItemClick,
     onMoreClick,
+    onMoreHover,
     compact,
     compositeId,
     menuItemClassName,
@@ -522,6 +529,7 @@ export const CompositeBar: FC<CompositeBarProps> = ({
                                             rows={listRows}
                                             onItemClick={onItemClick}
                                             onMoreClick={onMoreClick}
+                                            onMoreHover={onMoreHover}
                                             menuItemClassName={menuItemClassName}
                                             collapseItems={collapseItems}
                                             inlineGroupChildren={false}

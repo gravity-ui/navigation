@@ -79,6 +79,7 @@ export const FirstPanel = React.forwardRef<HTMLDivElement>((_props, ref) => {
         hideSectionDividers,
         menuMoreTitle,
         onMenuMoreClick,
+        onMenuMoreHover,
         renderFooter,
         compact,
         customBackground,
@@ -264,6 +265,7 @@ export const FirstPanel = React.forwardRef<HTMLDivElement>((_props, ref) => {
             menuMoreTitle={menuMoreTitle ?? i18n('label_more')}
             onItemClick={onItemClick}
             onMoreClick={onMenuMoreClick}
+            onMoreHover={onMenuMoreHover}
             menuOverflow={menuOverflow}
             collapsedMenuGroupIds={collapsedMenuGroupIds}
             defaultCollapsedMenuGroupIds={defaultCollapsedMenuGroupIds}

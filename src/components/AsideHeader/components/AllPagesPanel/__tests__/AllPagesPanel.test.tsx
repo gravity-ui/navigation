@@ -8,19 +8,23 @@ import {ThemeProvider} from '@gravity-ui/uikit';
 import {fireEvent, render, screen} from '@testing-library/react';
 
 import {AsideHeaderInnerContextProvider} from '../../../AsideHeaderContext';
-import {AsideHeaderItem} from '../../../types';
+import {AsideHeaderItem, AsideHeaderProps} from '../../../types';
 import {AllPagesPanel} from '../AllPagesPanel';
 import i18n from '../i18n';
 
-function renderPanel({
-    items,
-    onClosePanel,
-    onMenuItemsChanged = jest.fn(),
-}: {
+interface TestPanelProps {
     items: AsideHeaderItem[];
     onClosePanel: jest.Mock;
-    onMenuItemsChanged?: jest.Mock;
-}) {
+    editMenuProps?: AsideHeaderProps['editMenuProps'];
+    onMenuItemsChanged?: AsideHeaderProps['onMenuItemsChanged'];
+}
+
+function TestPanel({
+    items,
+    onClosePanel,
+    editMenuProps,
+    onMenuItemsChanged = jest.fn(),
+}: TestPanelProps) {
     const contextValue = {
         compact: false,
         size: 236,
@@ -31,16 +35,60 @@ function renderPanel({
         onToggleQuickAccess: () => {},
         onMenuItemsChanged,
         onClosePanel,
-    } as never;
+        editMenuProps,
+    };
 
-    return render(
+    return (
         <ThemeProvider theme="light">
             <AsideHeaderInnerContextProvider value={contextValue}>
                 <AllPagesPanel startEditIcon={<span>Configure menu</span>} />
             </AsideHeaderInnerContextProvider>
-        </ThemeProvider>,
+        </ThemeProvider>
     );
 }
+
+function renderPanel(props: TestPanelProps) {
+    return render(<TestPanel {...props} />);
+}
+
+describe('AllPagesPanel edit mode', () => {
+    it('reports edit mode transitions only once when menu items change', () => {
+        const onOpenEditMode = jest.fn();
+        const onCloseEditMode = jest.fn();
+        const onClosePanel = jest.fn();
+
+        function ControlledPanel() {
+            const [items, setItems] = React.useState<AsideHeaderItem[]>([
+                {id: 'home', title: 'Home', icon: Gear},
+            ]);
+
+            return (
+                <TestPanel
+                    items={items}
+                    onClosePanel={onClosePanel}
+                    onMenuItemsChanged={setItems}
+                    editMenuProps={{onOpenEditMode, onCloseEditMode}}
+                />
+            );
+        }
+
+        render(<ControlledPanel />);
+        expect(onOpenEditMode).not.toHaveBeenCalled();
+        expect(onCloseEditMode).not.toHaveBeenCalled();
+
+        const configure = screen.getByRole('button', {name: 'Configure menu'});
+        fireEvent.click(configure);
+        expect(onOpenEditMode).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole('button', {name: i18n('all-panel.item.unpin')}));
+        expect(screen.getByRole('button', {name: i18n('all-panel.item.pin')})).toBeTruthy();
+        expect(onOpenEditMode).toHaveBeenCalledTimes(1);
+        expect(onCloseEditMode).not.toHaveBeenCalled();
+
+        fireEvent.click(configure);
+        expect(onCloseEditMode).toHaveBeenCalledTimes(1);
+    });
+});
 
 describe('AllPagesPanel item click', () => {
     it('closes the panel and fires the item action on a non-current item click', () => {
