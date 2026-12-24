@@ -132,8 +132,10 @@ function SettingsContentInnerDesktop({
     }, [search]);
 
     React.useEffect(() => {
-        const handler = () => {
-            menuRef.current?.clearFocus();
+        const handler = (event: MouseEvent) => {
+            if (event.detail > 0) {
+                menuRef.current?.clearFocus();
+            }
         };
         window.addEventListener('click', handler);
         return () => {
@@ -145,16 +147,24 @@ function SettingsContentInnerDesktop({
         <React.Fragment>
             <div
                 className={b('menu')}
+                onFocus={(event) => {
+                    if (event.target !== searchInputRef.current) {
+                        menuRef.current?.clearFocus();
+                    }
+                }}
                 onClick={(event) => {
                     if (event.detail > 0) {
                         searchInputRef.current?.focus();
                     }
                 }}
                 onKeyDown={(event) => {
-                    if (menuRef.current) {
-                        if (menuRef.current.handleKeyDown(event)) {
-                            event.preventDefault();
-                        }
+                    const isMenuItem =
+                        event.target instanceof HTMLElement && event.target.hasAttribute('data-id');
+                    if (
+                        (event.target === searchInputRef.current || isMenuItem) &&
+                        menuRef.current?.handleKeyDown(event)
+                    ) {
+                        event.preventDefault();
                     }
                 }}
             >

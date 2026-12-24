@@ -66,12 +66,7 @@ export const SettingsMenu = React.forwardRef<SettingsMenuInstance, SettingsMenuP
         );
 
         return (
-            <div
-                ref={containerRef}
-                className={b({scrolled})}
-                onScroll={handleScroll}
-                onFocus={() => setFocusId(undefined)}
-            >
+            <div ref={containerRef} className={b({scrolled})} onScroll={handleScroll}>
                 {items.map((firstLevelItem) => {
                     if ('groupTitle' in firstLevelItem) {
                         return (

@@ -113,12 +113,15 @@ test('a menu link opens once from search or Tab without selecting a page', async
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('textbox').matches(':focus')).toBe(true);
 
+    await user.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledTimes(2);
+
     await user.tab();
     expect(link.matches(':focus')).toBe(true);
     await user.keyboard('{Enter}');
-    expect(onClick).toHaveBeenCalledTimes(2);
-    await user.click(link);
     expect(onClick).toHaveBeenCalledTimes(3);
+    await user.click(link);
+    expect(onClick).toHaveBeenCalledTimes(4);
     expect(onPageChange).not.toHaveBeenCalled();
     expect(screen.getByText('English')).toBeTruthy();
 });
@@ -182,15 +185,24 @@ test('mobile links remain separate from page tabs', async () => {
 test('a menu with only links can be closed and has no empty page', async () => {
     const user = userEvent.setup();
     const onClose = jest.fn();
+    const onClick = jest.fn((event: React.MouseEvent<HTMLAnchorElement>) => event.preventDefault());
     render(
         <ThemeProvider theme="light">
             <Settings onClose={onClose} emptyPlaceholder="No matches">
-                <Settings.Link title="Help" href="/docs" />
+                <Settings.Link title="Help" href="/docs" onClick={onClick} />
             </Settings>
         </ThemeProvider>,
     );
 
     expect(screen.queryByText('No matches')).toBeNull();
-    await user.click(screen.getByRole('button', {name: 'Close'}));
+    const close = screen.getByRole('button', {name: 'Close'});
+    await user.keyboard('{ArrowDown}');
+    await user.tab({shift: true});
+    expect(close.matches(':focus')).toBe(true);
+    await user.keyboard('{Enter}');
+    expect(onClick).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalledTimes(1);
+
+    await user.click(close);
+    expect(onClose).toHaveBeenCalledTimes(2);
 });

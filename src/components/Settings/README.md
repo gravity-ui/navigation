@@ -96,9 +96,11 @@ Collection of related settings sections, e.g. "Appearance" in General group.
 
 ## Settings.Link
 
-Place a link alongside `Settings.Page`, either at the top level or inside a group.
-It renders a native anchor. Opening it leaves the current page selected and does not call
-`onPageChange`. Set `target="_blank"` to show the new-tab icon.
+In an ungrouped menu, place `Settings.Link` alongside `Settings.Page` at the top level.
+If you use `Settings.Group`, put every page and link inside a group.
+
+`Settings.Link` renders a native anchor. Opening it leaves the current page selected and
+does not call `onPageChange`. Set `target="_blank"` to show the new-tab icon.
 
 On desktop, use Tab to focus the link or the arrow keys to highlight it from search.
 Enter follows the link in both cases. Search matches links by title and includes them in
