@@ -10,18 +10,7 @@ import type {
 } from '../collect-settings';
 import i18n from '../i18n';
 
-const allSearchResultsId = 'allSearchResults';
-
-export function useAllResultsPage({pages}: {pages: SettingsDescription['pages']}) {
-    const allSearchResultsPage = pages[allSearchResultsId];
-    const hasAllSearchResultsPage = Boolean(allSearchResultsPage);
-
-    return {
-        isAllSearchPage: (page: string | undefined) => page === allSearchResultsId,
-        hasAllSearchResultsPage,
-        allSearchResultsId,
-    };
-}
+export const allSearchResultsId = 'allSearchResults';
 
 export function getSettingsDescriptionWithAllResultsPage(
     settingsDescription: SettingsDescription,
