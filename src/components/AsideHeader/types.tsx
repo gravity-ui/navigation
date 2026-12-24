@@ -28,6 +28,7 @@ export interface LayoutProps {
 
 interface EditMenuProps {
     onOpenEditMode?: () => void;
+    onCloseEditMode?: () => void;
     onToggleMenuItem?: (changedItem: AsideHeaderItem) => void;
     onResetSettingsToDefault?: () => void;
     enableSorting?: boolean;
@@ -82,6 +83,8 @@ interface AsideHeaderGeneralProps extends QAProps {
     onClosePanel?: () => void;
     onChangeCompact?: (compact: boolean) => void;
     onMenuMoreClick?: () => void;
+    /** Called when hovering over More opens the overflow menu. */
+    onMenuMoreHover?: () => void;
     onAllPagesClick?: () => void;
     openModalSubscriber?: (subscriber: OpenModalSubscriber) => void;
     aboveMenuContent?: React.ReactNode;

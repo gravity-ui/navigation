@@ -49,6 +49,7 @@ export const AllPagesPanel: React.FC<AllPagesPanelProps> = (props) => {
     menuItemsRef.current = menuItems;
 
     const [isEditMode, setIsEditMode] = useState(false);
+    const previousEditMode = useRef(false);
 
     const [draggingItemTitle, setDraggingItemTitle] = useState<ReactNode | null>(null);
 
@@ -66,8 +67,16 @@ export const AllPagesPanel: React.FC<AllPagesPanelProps> = (props) => {
     useEffect(() => {
         onEditModeChanged?.(isEditMode);
 
+        if (previousEditMode.current === isEditMode) {
+            return;
+        }
+
+        previousEditMode.current = isEditMode;
+
         if (isEditMode) {
             editMenuProps?.onOpenEditMode?.();
+        } else {
+            editMenuProps?.onCloseEditMode?.();
         }
     }, [isEditMode, onEditModeChanged, editMenuProps]);
 

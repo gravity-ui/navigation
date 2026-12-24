@@ -45,6 +45,7 @@ export interface ItemInnerProps extends ItemProps {
     stopClickPropagation?: boolean;
     /** Direct AsideHeader `onItemClick` for rows rendered inside {@link ItemPopup}. */
     onPopupItemClick?: AsideHeaderItem['onItemClick'];
+    onPopupOpenByHover?: () => void;
     /**
      * Inline group header only: renders the chevron as a separate interactive control
      * that fires this callback (expand/collapse) instead of the row click, so the row

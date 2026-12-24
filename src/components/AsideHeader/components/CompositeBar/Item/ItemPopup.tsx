@@ -78,6 +78,7 @@ interface Props {
     itemClassName?: string;
     children: React.ReactElement;
     onOpenChange?: (open: boolean) => void;
+    onOpenByHover?: () => void;
     onPopupItemClick?: AsideHeaderItem['onItemClick'];
     onItemClick?: AsideHeaderItem['onItemClick'];
     /** Controls selected styling without altering the source items passed to callbacks. */
@@ -109,6 +110,7 @@ export const ItemPopup: React.FC<Props> = ({
     onPopupItemClick,
     onItemClick,
     onOpenChange,
+    onOpenByHover,
     highlightCurrentItem = true,
     enableQuickAccessPin,
     onToggleQuickAccess,
@@ -369,9 +371,12 @@ export const ItemPopup: React.FC<Props> = ({
         <Popover
             disabled={disabled}
             open={open}
-            onOpenChange={(nextOpen) => {
+            onOpenChange={(nextOpen, _event, reason) => {
                 if (nextOpen && disabled) return;
                 wrappedOnOpenChange(nextOpen);
+                if (nextOpen && reason === 'hover') {
+                    onOpenByHover?.();
+                }
             }}
             placement={isSingleLabel ? 'right' : 'right-start'}
             strategy="fixed"
