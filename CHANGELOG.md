@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.2.0](https://github.com/gravity-ui/navigation/compare/v8.1.2...v8.2.0) (2026-12-28)
+
+
+### Features
+
+* **AsideHeader:** add menu hover and edit mode callbacks ([#728](https://github.com/gravity-ui/navigation/issues/728)) ([a61fb7e](https://github.com/gravity-ui/navigation/commit/a61fb7eaed185f1d9b5e8b81e7aecd114440c27c))
+
 ## [8.1.2](https://github.com/gravity-ui/navigation/compare/v8.1.1...v8.1.2) (2026-12-16)
 
 
