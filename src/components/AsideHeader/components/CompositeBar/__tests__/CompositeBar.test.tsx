@@ -38,6 +38,7 @@ const contextValue: AsideHeaderInnerContextType = {
 function renderCompositeBar(props: {
     items: AsideHeaderItem[];
     onItemClick: jest.Mock;
+    onMoreHover?: jest.Mock;
     compact?: boolean;
     menuOverflow?: AsideHeaderMenuOverflow;
     collapsedMenuGroupIds?: Record<string, boolean>;
@@ -56,6 +57,7 @@ function renderCompositeBar(props: {
                     menuOverflow={props.menuOverflow}
                     collapsedMenuGroupIds={props.collapsedMenuGroupIds}
                     onItemClick={props.onItemClick}
+                    onMoreHover={props.onMoreHover}
                     menuMoreTitle={props.menuMoreTitle ?? 'More'}
                     suppressCurrentItemIds={props.suppressCurrentItemIds}
                 />
@@ -198,8 +200,35 @@ describe('CompositeBar', () => {
         }
     });
 
-    it('opens More on a mouse-originated click without a preceding hover', () => {
+    it.each([false, true])('reports only hover openings of More (compact=%s)', (compact) => {
+        const onMoreHover = jest.fn();
         renderCompositeBar({
+            compact,
+            items: [
+                {id: 'home', title: 'Home', icon: Gear},
+                {id: 'reports', title: 'Reports', icon: Gear},
+                {id: 'child', title: 'Child', icon: Gear, groupId: 'resources'},
+            ],
+            menuGroups: [{id: 'resources', title: 'Resources', icon: Gear}],
+            onItemClick: jest.fn(),
+            onMoreHover,
+        });
+
+        const more = screen.getByRole('button', {name: 'More'});
+        fireEvent.mouseEnter(more);
+        expect(more.getAttribute('aria-expanded')).toBe('true');
+        expect(onMoreHover).toHaveBeenCalledTimes(1);
+
+        const group = screen.getByRole('button', {name: 'Resources'});
+        fireEvent.mouseEnter(group);
+        expect(group.getAttribute('aria-expanded')).toBe('true');
+        expect(onMoreHover).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens More on a mouse-originated click without a preceding hover', () => {
+        const onMoreHover = jest.fn();
+        renderCompositeBar({
+            onMoreHover,
             items: [
                 {id: 'home', title: 'Home', icon: Gear},
                 {id: 'reports', title: 'Reports', icon: Gear},
@@ -212,6 +241,7 @@ describe('CompositeBar', () => {
         expect(more.getAttribute('aria-expanded')).toBe('false');
         clickWithoutHover(more);
 
+        expect(onMoreHover).not.toHaveBeenCalled();
         expect(more.getAttribute('aria-expanded')).toBe('true');
         expect(screen.getByRole('button', {name: 'Settings'})).toBeTruthy();
     });
