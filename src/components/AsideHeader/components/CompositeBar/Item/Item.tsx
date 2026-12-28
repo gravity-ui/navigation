@@ -144,6 +144,7 @@ export const Item: React.FC<ItemInnerProps> = (props) => {
         onOpenChangePopup,
         onItemClick,
         onPopupItemClick,
+        onPopupOpenByHover,
         onItemClickCapture,
         itemWrapper,
         bringForward,
@@ -542,6 +543,7 @@ export const Item: React.FC<ItemInnerProps> = (props) => {
                     hideIcon={menuPopupHideIcon}
                     nestedPopupHideIcon={menuPopupNestedHideIcon}
                     onOpenChange={setMenuPopupOpen}
+                    onOpenByHover={onPopupOpenByHover}
                     collapsed={collapsedItem ? true : compact}
                     onPopupItemClick={onPopupItemClick}
                     onItemClick={onItemClick}

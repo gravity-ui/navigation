@@ -38,6 +38,7 @@ const contextValue: AsideHeaderInnerContextType = {
 function renderCompositeBar(props: {
     items: AsideHeaderItem[];
     onItemClick: jest.Mock;
+    onMoreHover?: jest.Mock;
     compact?: boolean;
     menuMoreTitle?: string;
     menuGroups?: MenuGroup[];
@@ -52,6 +53,7 @@ function renderCompositeBar(props: {
                     menuGroups={props.menuGroups}
                     compact={props.compact ?? false}
                     onItemClick={props.onItemClick}
+                    onMoreHover={props.onMoreHover}
                     menuMoreTitle={props.menuMoreTitle ?? 'More'}
                     suppressCurrentItemIds={props.suppressCurrentItemIds}
                 />
@@ -186,8 +188,34 @@ describe('CompositeBar', () => {
         }
     });
 
+    it.each([false, true])('reports only hover openings of More (compact=%s)', (compact) => {
+        const onMoreHover = jest.fn();
+        renderCompositeBar({
+            compact,
+            items: [
+                {id: 'home', title: 'Home', icon: Gear},
+                {id: 'reports', title: 'Reports', icon: Gear},
+                {id: 'child', title: 'Child', icon: Gear, groupId: 'resources'},
+            ],
+            menuGroups: [{id: 'resources', title: 'Resources', icon: Gear}],
+            onItemClick: jest.fn(),
+            onMoreHover,
+        });
+
+        const more = screen.getByRole('button', {name: 'More'});
+        fireEvent.mouseEnter(more);
+        expect(more.getAttribute('aria-expanded')).toBe('true');
+        expect(onMoreHover).toHaveBeenCalledTimes(1);
+
+        const group = screen.getByRole('button', {name: 'Resources'});
+        fireEvent.mouseEnter(group);
+        expect(group.getAttribute('aria-expanded')).toBe('true');
+        expect(onMoreHover).toHaveBeenCalledTimes(1);
+    });
+
     it('should preserve item.onItemClick when clicking collapsed popup items', () => {
         const onItemClick = jest.fn();
+        const onMoreHover = jest.fn();
         const dashboardOnItemClick = jest.fn();
 
         const items: AsideHeaderItem[] = [
@@ -198,11 +226,12 @@ describe('CompositeBar', () => {
 
         // With height=80 and ITEM_HEIGHT=40, only item1 + collapse button fit.
         // item2 and dashboard go into the collapsed popup.
-        renderCompositeBar({items, onItemClick});
+        renderCompositeBar({items, onItemClick, onMoreHover});
 
         // Click the "More" button to open the collapsed popup
         const moreButton = screen.getByText('More');
         fireEvent.click(moreButton);
+        expect(onMoreHover).not.toHaveBeenCalled();
 
         // Click "Dashboard" in the collapsed popup
         const dashboardPopupItem = screen.getByText('Dashboard');

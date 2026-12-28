@@ -83,6 +83,7 @@ Provides settings and callbacks for managing panel and menu items in the `AsideH
 | :----------------------- | :------------------------------------------------------- | :---------------------------------------------------------------------------: | :-----: |
 | enableSorting            | Enable sorting functionality in the panel                |                                   `boolean`                                   |         |
 | onOpenEditMode           | Callback triggered when the edit mode is enabled         |                                 `() => void`                                  |         |
+| onCloseEditMode          | Called when the user turns off edit mode                 |                                 `() => void`                                  |         |
 | onToggleMenuItem         | Callback triggered when the menu item visible is toggled |                   `(changedItem: AsideHeaderItem) => void`                    |         |
 | onResetSettingsToDefault | Callback triggered when settings are reset to default    |                                 `() => void`                                  |         |
 | onChangeItemsOrder       | Callback triggered when the order of items is changed    | `(changedItem: AsideHeaderItem, oldIndex: number, newIndex: number) => void;` |         |
