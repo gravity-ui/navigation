@@ -3,9 +3,12 @@ import React from 'react';
 import {IconProps} from '@gravity-ui/uikit';
 
 import {SettingsSelection} from './Selection/types';
+import {SettingsLink} from './SettingsLink';
 import {getSettingsDescriptionWithAllResultsPage} from './SettingsSearch/AllResultsPage';
 import {escapeStringForRegExp, invariant} from './helpers';
-import type {SettingsMenuItemAriaProps} from './types';
+import type {SettingsLinkProps, SettingsMenuItemAriaProps} from './types';
+
+const MIXED_GROUPS_ERROR = 'Settings must not mix groups with pages or links at the same level';
 
 export type SettingsMenu = (SettingsMenuGroup | SettingsMenuItem)[];
 
@@ -17,6 +20,7 @@ interface SettingsMenuGroup {
 export interface SettingsMenuItem {
     id: string;
     title: string;
+    link?: SettingsLinkProps;
     icon?: IconProps;
     withBadge?: boolean;
     disabled?: boolean;
@@ -58,6 +62,11 @@ export interface SelectedSettingsPart {
 export interface SettingsDescription {
     menu: SettingsMenu;
     pages: Record<string, SettingsPage>;
+    hasLinks: boolean;
+}
+
+export function flattenMenu(menu: SettingsMenu) {
+    return menu.flatMap((item) => ('items' in item ? item.items : [item]));
 }
 
 export function getSettingsFromChildren(
@@ -68,7 +77,8 @@ export function getSettingsFromChildren(
     const preparedFilter = escapeStringForRegExp(searchText).replace(/\s+/g, '.*?');
     const filterRe = new RegExp(preparedFilter, 'i');
 
-    const result = getSettingsFromChildrenRecursive(children, '', filterRe);
+    const entryIds = process.env.NODE_ENV === 'development' ? new Set<string>() : undefined;
+    const result = getSettingsFromChildrenRecursive(children, '', filterRe, entryIds);
 
     if (Boolean(preparedFilter) && result.menu.length > 0) {
         return getSettingsDescriptionWithAllResultsPage(result);
@@ -81,64 +91,77 @@ function getSettingsFromChildrenRecursive(
     children: React.ReactNode,
     basepath = '',
     filterRe: RegExp,
+    entryIds: Set<string> | undefined,
 ): SettingsDescription {
     const menu: SettingsMenu = [];
     const pages: Record<string, SettingsPage> = {};
+    let hasLinks = false;
     let hasGroup = false;
     let hasItems = false;
-    React.Children.forEach(children, (element) => {
+
+    const collect = (element: React.ReactNode) => {
         if (!React.isValidElement(element)) {
             // Ignore non-elements.
             return;
         }
         if (element.type === React.Fragment) {
-            // Transparently support React.Fragment and its children.
-            const {menu: menuFragment, pages: pagesFragment} = getSettingsFromChildrenRecursive(
-                element.props.children,
-                basepath,
-                filterRe,
-            );
-            menu.push(...menuFragment);
-            Object.assign(pages, pagesFragment);
+            React.Children.forEach(element.props.children, collect);
         } else if (element.props.groupTitle) {
             if (process.env.NODE_ENV === 'development') {
-                invariant(!hasItems, 'Setting menu must not mix groups and pages on one level');
+                invariant(!hasItems, MIXED_GROUPS_ERROR);
             }
 
             const pageId = `${basepath}/${element.props.id ?? element.props.groupTitle}`;
             hasGroup = true;
 
-            const {menu: menuFragment, pages: pagesFragment} = getSettingsFromChildrenRecursive(
+            const group = getSettingsFromChildrenRecursive(
                 element.props.children,
                 pageId,
                 filterRe,
+                entryIds,
             );
 
             if (process.env.NODE_ENV === 'development') {
-                const hasInnerGroup = menuFragment.some((item) => 'groupTitle' in item);
+                const hasInnerGroup = group.menu.some((item) => 'groupTitle' in item);
                 invariant(
                     !hasInnerGroup,
                     `Group ${element.props.groupTitle} should not include groups`,
                 );
             }
 
-            if (menuFragment.length > 0) {
+            if (group.menu.length > 0) {
                 menu.push({
                     groupTitle: element.props.groupTitle,
                     // @ts-ignore
-                    items: menuFragment,
+                    items: group.menu,
                 });
             }
 
-            Object.assign(pages, pagesFragment);
+            Object.assign(pages, group.pages);
+            hasLinks ||= group.hasLinks;
         } else {
             hasItems = true;
             const pageId = `${basepath}/${element.props.id ?? element.props.title}`;
 
             if (process.env.NODE_ENV === 'development') {
                 invariant(Boolean(element.props.title), 'Component must include title prop');
-                invariant(!hasGroup, 'Setting menu must not mix groups and pages on one level');
-                invariant(!pages[pageId], `Setting menu page id must be uniq (${pageId})`);
+                invariant(!hasGroup, MIXED_GROUPS_ERROR);
+            }
+            if (entryIds) {
+                invariant(
+                    !entryIds.has(pageId),
+                    `Setting menu entry id must be unique (${pageId})`,
+                );
+                entryIds.add(pageId);
+            }
+
+            if (element.type === SettingsLink) {
+                hasLinks = true;
+                const link: SettingsLinkProps = element.props;
+                if (filterRe.test(link.title)) {
+                    menu.push({id: pageId, title: link.title, link});
+                }
+                return;
             }
 
             pages[pageId] = getSettingsPageFromChildren(element.props.children, filterRe);
@@ -155,8 +178,10 @@ function getSettingsFromChildrenRecursive(
                 });
             }
         }
-    });
-    return {menu, pages};
+    };
+
+    React.Children.forEach(children, collect);
+    return {menu, pages, hasLinks};
 }
 
 function getSettingsPageFromChildren(children: React.ReactNode, filterRe: RegExp): SettingsPage {

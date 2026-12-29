@@ -1,5 +1,6 @@
 import React from 'react';
 
+import {BookOpen, Gear} from '@gravity-ui/icons';
 import type {Meta, StoryFn} from '@storybook/react-webpack5';
 
 import {Settings} from '..';
@@ -45,3 +46,21 @@ export const ViewMobileWithTabsScroll = ShowcaseMobileWithTabsScrollTemplate.bin
 
 const OverflowTemplate: StoryFn = () => <SettingsOverflowDemo />;
 export const Overflow = OverflowTemplate.bind({});
+
+export const WithLinks: StoryFn<typeof Settings> = ({view}) => (
+    <Settings view={view}>
+        <Settings.Group groupTitle="General">
+            <Settings.Page title="Preferences" icon={{data: Gear}}>
+                <Settings.Section title="Region">
+                    <Settings.Item title="Language">English</Settings.Item>
+                </Settings.Section>
+            </Settings.Page>
+            <Settings.Link
+                title="Documentation"
+                href="https://github.com/gravity-ui/navigation"
+                icon={{data: BookOpen}}
+                target="_blank"
+            />
+        </Settings.Group>
+    </Settings>
+);

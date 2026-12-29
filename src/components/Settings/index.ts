@@ -6,6 +6,7 @@ export {useSettingsContext} from './SettingsContext/useSettingsContext';
 export type {
     SettingsProps,
     SettingsGroupProps,
+    SettingsLinkProps,
     SettingsPageProps,
     SettingsSectionProps,
     SettingsItemProps,

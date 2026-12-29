@@ -1,8 +1,11 @@
 import React from 'react';
 
-import {Tab, TabList, TabProps} from '@gravity-ui/uikit';
+import {Tab, TabList} from '@gravity-ui/uikit';
 
 import {createBlock} from '../../utils/cn';
+import {SettingsLinks} from '../SettingsLink';
+import {allSearchResultsId} from '../SettingsSearch/AllResultsPage';
+import {flattenMenu} from '../collect-settings';
 import {SettingsMenuMobileProps} from '../types';
 
 import styles from './SettingsMenuMobile.module.scss';
@@ -16,31 +19,8 @@ export const SettingsMenuMobile = ({
 }: SettingsMenuMobileProps) => {
     const ref = React.useRef<HTMLDivElement>(null);
 
-    const tabItems = React.useMemo(() => {
-        const result: TabProps[] = [];
-
-        items.forEach((firstLevelItem) => {
-            if ('groupTitle' in firstLevelItem) {
-                result.push(
-                    ...firstLevelItem.items.map(({id, title, disabled, withBadge}) => ({
-                        value: id,
-                        children: title,
-                        disabled,
-                        className: b('item', {badge: withBadge}),
-                    })),
-                );
-            } else {
-                const {id, title, disabled, withBadge} = firstLevelItem;
-                result.push({
-                    value: id,
-                    children: title,
-                    disabled,
-                    className: b('item', {badge: withBadge}),
-                });
-            }
-        });
-        return result;
-    }, [items]);
+    const rows = React.useMemo(() => flattenMenu(items), [items]);
+    const tabItems = rows.filter((item) => !item.link);
 
     const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
         e.stopPropagation();
@@ -48,15 +28,27 @@ export const SettingsMenuMobile = ({
 
     return (
         <div ref={ref} onTouchMove={handleTouchMove}>
-            <TabList
-                size="l"
-                className={b(null, className)}
-                contentOverflow={enableTabsScroll ? 'scroll' : 'wrap'}
-            >
-                {tabItems.map((item) => (
-                    <Tab key={item.value} {...item} />
-                ))}
-            </TabList>
+            {tabItems.length > 0 && (
+                <TabList
+                    size="l"
+                    className={b(null, className)}
+                    contentOverflow={enableTabsScroll ? 'scroll' : 'wrap'}
+                >
+                    {tabItems.map(({id, title, disabled, withBadge}) => (
+                        <Tab
+                            key={id}
+                            value={id}
+                            disabled={disabled}
+                            className={b('item', {badge: withBadge})}
+                        >
+                            {title}
+                        </Tab>
+                    ))}
+                </TabList>
+            )}
+            {!tabItems.some(({id}) => id === allSearchResultsId) && (
+                <SettingsLinks items={rows} mobile />
+            )}
         </div>
     );
 };

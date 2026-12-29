@@ -3,9 +3,15 @@ import React from 'react';
 import {Title} from '../../Title';
 import {SettingsSelectionProviderContextValue} from '../Selection/context';
 import {isSectionSelected} from '../Selection/utils';
+import {SettingsLinks} from '../SettingsLink';
+import {allSearchResultsId} from '../SettingsSearch/AllResultsPage';
 import {SettingsSection} from '../SettingsSection';
 import {b} from '../b';
-import {SettingsMenu as CollectSettingsSettingsMenu, SettingsPage} from '../collect-settings';
+import {
+    SettingsMenu as CollectSettingsSettingsMenu,
+    SettingsPage,
+    flattenMenu,
+} from '../collect-settings';
 import {SettingsContentProps} from '../types';
 
 import {getPageTitleById} from './getPageTitleById';
@@ -29,8 +35,11 @@ export const SettingsPageComponent = ({
     renderNotFound,
     emptyPlaceholder,
     onClose,
-}: Props): React.ReactElement => {
+}: Props): React.ReactElement | null => {
     if (!page) {
+        if (menu.length) {
+            return null;
+        }
         return typeof renderNotFound === 'function' ? (
             <>{renderNotFound()}</>
         ) : (
@@ -49,6 +58,7 @@ export const SettingsPageComponent = ({
             )}
 
             <div className={b('content')}>
+                {page === allSearchResultsId && <SettingsLinks items={flattenMenu(menu)} />}
                 {filteredSections.map((section) => {
                     const isSelected = isSectionSelected(selected, page, section);
 

@@ -1,31 +1,15 @@
 import type React from 'react';
 
-import type {IconProps} from '@gravity-ui/uikit';
+import type {IconProps, LinkProps} from '@gravity-ui/uikit';
 
 import type {SettingsSelection} from './Selection';
-import type {SettingsPageSection} from './collect-settings';
-
-interface GroupItem {
-    groupTitle: string;
-    items: Item[];
-}
+import type {SettingsMenu, SettingsPageSection} from './collect-settings';
 
 export type SettingsMenuItemAriaProps = React.AriaAttributes &
     Pick<React.HTMLAttributes<HTMLSpanElement>, 'role'>;
 
-export interface Item {
-    id: string;
-    title: string;
-    icon?: IconProps;
-    disabled?: boolean;
-    withBadge?: boolean;
-    menuItemAriaProps?: SettingsMenuItemAriaProps;
-}
-
-type SettingsMenuItems = (GroupItem | Item)[];
-
 export interface SettingsMenuProps {
-    items: SettingsMenuItems;
+    items: SettingsMenu;
     onChange: (id: string) => void;
     activeItemId?: string;
     focusItemId?: string;
@@ -63,6 +47,14 @@ export interface SettingsGroupProps {
     id?: string;
     groupTitle: string;
     children: React.ReactNode;
+}
+
+export interface SettingsLinkProps
+    extends Pick<LinkProps, 'href' | 'target' | 'rel' | 'onClick' | 'aria-label' | 'className'> {
+    id?: string;
+    title: string;
+    icon?: IconProps;
+    anchorRef?: React.Ref<HTMLAnchorElement>;
 }
 
 export interface SettingsPageProps {
